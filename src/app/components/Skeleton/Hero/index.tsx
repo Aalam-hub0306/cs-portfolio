@@ -1,21 +1,11 @@
 const HeroSkeleton = () => {
   return (
-    <>
-      <div>
-        <div
-          role='status'
-          className='max-w-md animate-pulse overflow-hidden text-center backdrop-blur-md p-5 bg-white dark:bg-lightdarkblue m-3 rounded-lg shadow border border-black/10'>
-          <svg
-            className='w-52 h-52 mx-auto text-gray-200 my-5'
-            aria-hidden='true'
-            xmlns='http://www.w3.org/2000/svg'
-            fill='currentColor'
-            viewBox='0 0 20 18'>
-            <path d='M18 0H2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2Zm-5.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm4.376 10.481A1 1 0 0 1 16 15H4a1 1 0 0 1-.895-1.447l3.5-7A1 1 0 0 1 7.468 6a.965.965 0 0 1 .9.5l2.775 4.757 1.546-1.887a1 1 0 0 1 1.618.1l2.541 4a1 1 0 0 1 .028 1.011Z' />
-          </svg>
-        </div>
-      </div>
-    </>
+    <div
+      aria-hidden='true'
+      className='relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#06152f] sm:min-h-[700px] lg:min-h-[760px]'>
+      <div className='absolute inset-0 bg-[radial-gradient(65%_55%_at_18%_18%,rgba(47,115,242,0.55)_0%,rgba(47,115,242,0)_62%),radial-gradient(55%_55%_at_78%_10%,rgba(96,165,250,0.42)_0%,rgba(96,165,250,0)_58%),radial-gradient(55%_60%_at_70%_82%,rgba(15,23,42,0.6)_0%,rgba(15,23,42,0)_68%)] opacity-95' />
+      <div className='absolute inset-0 animate-pulse bg-[linear-gradient(110deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_40%,rgba(255,255,255,0.08)_78%)] opacity-60' />
+    </div>
   )
 }
 

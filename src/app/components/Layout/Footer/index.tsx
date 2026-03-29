@@ -1,14 +1,15 @@
 "use client";
 
-import { FooterLinkType } from "@/app/types/footerlinks";
-import { getDataPath } from "@/app/utils/paths";
+import React, { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import Logo from "../Header/Logo";
+import { FooterLinkType } from "@/app/types/footerlinks";
+import { getDataPath } from "@/app/utils/paths";
 
 const Footer = () => {
-  const [footerlink, SetFooterlink] = useState<FooterLinkType[]>([]);
+  const [footerlink, setFooterlink] = useState<FooterLinkType[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -16,171 +17,132 @@ const Footer = () => {
         const res = await fetch(getDataPath("/data.json"));
         if (!res.ok) throw new Error("Failed to fetch");
         const data = await res.json();
-        SetFooterlink(data.FooterLinkData);
+        setFooterlink(Array.isArray(data.FooterLinkData) ? data.FooterLinkData : []);
       } catch (error) {
-        console.error("Error fetching services:", error);
+        console.error("Error fetching footer links:", error);
       }
     };
     fetchData();
   }, []);
 
+  const socialLinks = [
+    { icon: "tabler:brand-facebook", label: "Facebook", href: "#" },
+    { icon: "tabler:brand-instagram", label: "Instagram", href: "#" },
+    { icon: "tabler:brand-linkedin", label: "LinkedIn", href: "#" },
+    { icon: "tabler:brand-whatsapp", label: "WhatsApp", href: "#" },
+  ];
+
   return (
-    <footer>
-      <div className="container py-14">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-20 gap-5">
-          <div className="w-fit">
-            <Logo />
+    <footer className="relative bg-white dark:bg-darkmode pt-20 pb-10 overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -z-10 translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] -z-10 -translate-x-1/2 translate-y-1/2" />
+
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-lightgrey/10 dark:border-white/5">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="w-fit"
+            >
+              <Logo />
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="text-lightgrey dark:text-white/60 text-lg max-w-sm normal-case"
+            >
+              Crafting exceptional digital experiences with cutting-edge technology and innovative design. Your partner in digital transformation.
+            </motion.p>
+
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="flex gap-4"
+            >
+              {socialLinks.map((social, index) => (
+                <Link
+                  key={index}
+                  href={social.href}
+                  className="group relative p-3 bg-secondary dark:bg-white/5 rounded-xl transition-all duration-300 hover:bg-primary"
+                >
+                  <Icon
+                    icon={social.icon}
+                    className="text-2xl text-darkblue dark:text-white group-hover:text-white transition-colors duration-300"
+                  />
+                  <span className="sr-only">{social.label}</span>
+                </Link>
+              ))}
+            </motion.div>
           </div>
-          <div className="flex sm:flex-row flex-col sm:items-center gap-8">
-            <p className="text-darkblue dark:text-white text-lg font-medium">
-              Newsletter
-            </p>
-            <div className="relative">
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address*"
-                className="py-2.5 pl-3 pr-32 text-sm rounded-lg placeholder:text-lightgrey border border-lightgrey/30 focus:border-primary focus:outline-0 w-full"
-              />
-              <div className="absolute bottom-0 right-0">
-                <button className="px-4 py-2 text-base font-medium text-white border rounded-lg border-primary bg-primary">
-                  Subscribe
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-16 xl:gap-8">
-          {/* CLOUMN-1 */}
-          <div className="lg:col-span-4 sm:col-span-2 flex flex-col gap-5">
-            <div className="flex gap-4">
-              <Link href="/" onClick={(e) => e.preventDefault()}>
-                <Icon
-                  icon="tabler:brand-instagram"
-                  width={45}
-                  height={45}
-                  className="text-darkblue dark:text-white bg-darkmode/5 dark:bg-white/10 rounded-lg p-2 hover:text-primary dark:hover:text-primary duration-300"
-                />
-              </Link>
-              <Link href="/" onClick={(e) => e.preventDefault()}>
-                <Icon
-                  icon="tabler:brand-dribbble"
-                  width={45}
-                  height={45}
-                  className="text-darkblue dark:text-white bg-darkmode/5 dark:bg-white/10 rounded-lg p-2 hover:text-primary dark:hover:text-primary duration-300"
-                />
-              </Link>
-              <Link href="/" onClick={(e) => e.preventDefault()}>
-                <Icon
-                  icon="tabler:brand-twitter-filled"
-                  width={45}
-                  height={45}
-                  className="text-darkblue dark:text-white bg-darkmode/5 dark:bg-white/10 rounded-lg p-2 hover:text-primary dark:hover:text-primary duration-300"
-                />
-              </Link>
-              <Link href="/" onClick={(e) => e.preventDefault()}>
-                <Icon
-                  icon="tabler:brand-youtube-filled"
-                  width={45}
-                  height={45}
-                  className="text-darkblue dark:text-white bg-darkmode/5 dark:bg-white/10 rounded-lg p-2 hover:text-primary dark:hover:text-primary duration-300"
-                />
-              </Link>
-            </div>
-          </div>
-          {/* CLOUMN-2 */}
-          <div className="lg:col-span-4 col-span-1">
-            <div className="flex gap-20">
-              {footerlink.map((product, i) => (
-                <div key={i} className="group relative col-span-2">
-                  <p className="text-xl font-semibold mb-9">
-                    {product.section}
-                  </p>
-                  <ul>
-                    {product.links.map((item, i) => (
-                      <li key={i} className="mb-3">
+
+          {/* Links Columns */}
+          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-8">
+            {footerlink.map((section, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 * idx }}
+                viewport={{ once: true }}
+                className="space-y-6"
+              >
+                <h6 className="text-xl font-bold text-darkblue dark:text-white relative w-fit">
+                  {section.section}
+                  <span className="absolute -bottom-2 left-0 w-8 h-1 bg-primary rounded-full" />
+                </h6>
+                <ul className="space-y-4">
+                  {(Array.isArray(section.links) ? section.links : []).map(
+                    (link, linkIdx) => (
+                      <li key={linkIdx}>
                         <Link
-                          href={item.href}
-                          onClick={(e) => e.preventDefault()}
-                          className="text-darkblue/60 dark:text-white/60 hover:text-primary dark:hover:text-primary text-base font-normal mb-6"
+                          href={link.href}
+                          className="text-lightgrey dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors duration-300 flex items-center group normal-case"
                         >
-                          {item.label}
+                          <span className="w-0 group-hover:w-2 h-[1.5px] bg-primary mr-0 group-hover:mr-2 transition-all duration-300" />
+                          {link.label}
                         </Link>
                       </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-          {/* CLOUMN-3 */}
-          <div className="lg:col-span-4 col-span-1">
-            <div className="flex gap-2">
-              <Icon
-                icon={"tabler:map-pin"}
-                width={22}
-                height={22}
-                className="text-lightgrey"
-              />
-              <p className="text-base font-normal text-offwhite">
-                925 Filbert Street Pennsylvania 18072
-              </p>
-            </div>
-            <div className="flex gap-2 mt-10">
-              <Icon
-                icon={"tabler:phone"}
-                width={22}
-                height={22}
-                className="text-lightgrey"
-              />
-              <Link
-                href="tel:+ 45 34 11 44 11"
-                onClick={(e) => e.preventDefault()}
-              >
-                <p className="text-base font-normal text-offwhite hover:text-primary dark:hover:text-primary">
-                  + 45 34 11 44 11
-                </p>
-              </Link>
-            </div>
-            <div className="flex gap-2 mt-10">
-              <Icon
-                icon={"tabler:mail"}
-                width={22}
-                height={22}
-                className="text-lightgrey"
-              />
-              <Link
-                href="mailto:info@gmail.com"
-                onClick={(e) => e.preventDefault()}
-              >
-                <p className="text-base font-normal text-offwhite hover:text-primary dark:hover:text-primary">
-                  info@gmail.com
-                </p>
-              </Link>
-            </div>
+                    )
+                  )}
+                </ul>
+              </motion.div>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="py-3">
-        <p className="text-center">
-          @2025 - All Rights Reserved by{" "}
-          <Link
-            href="https://getnextjstemplates.com/"
-            target="_blank"
-            className="hover:text-primary dark:hover:text-primary"
+
+        {/* Bottom Bar */}
+        <div className="pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            viewport={{ once: true }}
+            className="text-sm text-lightgrey/80 dark:text-white/40 normal-case"
           >
-            {" "}
-            GetNextJs Templates.com
-          </Link>
-          {" - Distributed by "}
-          <Link
-            href="https://themewagon.com"
-            target="_blank"
-            className="hover:text-primary dark:hover:text-primary"
+            © {new Date().getFullYear()} <span className="text-primary font-semibold">Pixelize</span>. All rights reserved.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+            viewport={{ once: true }}
+            className="flex gap-8 text-sm"
           >
-            ThemeWagon
-          </Link>
-        </p>
+            <Link href="#" className="text-lightgrey/80 dark:text-white/40 hover:text-primary transition-colors duration-300">Privacy Policy</Link>
+            <Link href="#" className="text-lightgrey/80 dark:text-white/40 hover:text-primary transition-colors duration-300">Terms of Service</Link>
+            <Link href="#" className="text-lightgrey/80 dark:text-white/40 hover:text-primary transition-colors duration-300">Cookie Policy</Link>
+          </motion.div>
+        </div>
       </div>
     </footer>
   );

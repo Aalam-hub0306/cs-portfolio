@@ -5,7 +5,7 @@
     },
     {
       "imgSrc": "/images/banner/slide1.jpg"
-    }, 
+    },
     {
       "imgSrc": "/images/banner/slide4.jpg"
     },
@@ -29,172 +29,288 @@
     {
       "label": "Projects",
       "href": "/#project"
-    },
-    {
-      "label": "About",
-      "href": "/#about"
-    },
-    {
-      "label": "Contact",
-      "href": "/#contact"
     }
   ],
   "ProjectData": [
     {
       "coverImg": "/images/project/blogforge.webp",
-      "name": "Blog Forge"
+      "name": "Business Website",
+      "description": "Corporate website with modern UI and SEO optimization."
     },
     {
       "coverImg": "/images/project/gleamer.webp",
-      "name": "Gleamer"
+      "name": "Shopify Store",
+      "description": "Complete Shopify store setup with product optimization."
     },
     {
       "coverImg": "/images/project/learnaxis.webp",
-      "name": "Learnaxis"
+      "name": "Mobile App UI",
+      "description": "Smooth mobile experience with fast backend integration."
     },
     {
       "coverImg": "/images/project/studiova.webp",
-      "name": "Studiova"
+      "name": "Testing Suite",
+      "description": "Automated test cases for fast and stable releases."
     },
     {
       "coverImg": "/images/project/homely.webp",
-      "name": "Homely"
-    },
-    {
-      "coverImg": "/images/project/awake.webp",
-      "name": "Awake"
-    },
-    {
-      "coverImg": "/images/project/endeavor.webp",
-      "name": "Endeavor"
+      "name": "Social Branding",
+      "description": "Content designs, editing, and brand growth support."
     }
   ],
-  "RecordData": [
+  "TeamData": [
     {
-      "imgSrc": "/images/records/star.svg",
-      "digit": "4.9 Rating",
-      "desc": "Rated by 3,500+ clients on Google and Clutch platforms"
+      "name": "M Noman Ghafoor",
+      "slug": "noman-ghafoor",
+      "role": "Manager",
+      "img": "/images/team/Noman-Ghafoor.webp",
+      "color": "var(--color-primary)",
+      "desc": "Visionary leader driving product and strategy."
     },
     {
-      "imgSrc": "/images/records/user.svg",
-      "digit": "3,500+ Clients",
-      "desc": "Trusted by global brands for design and digital solutions"
+      "name": "Ameer Hamza",
+      "slug": "ameer-hamza",
+      "role": "Full Stack Developer",
+      "img": "/images/team/Ameer-Hamza.webp",
+      "color": "var(--color-secondary)",
+      "desc": "Full stack developer building modern websites, custom web apps, and scalable backend solutions."
     },
     {
-      "imgSrc": "/images/records/cart.svg",
-      "digit": "$45M+ Revenue",
-      "desc": "Generated through websites, apps, and marketing globally"
+      "name": "Ameer Hamza",
+      "slug": "ameer-hamza-mobile",
+      "role": "Mobile App Developer",
+      "img": "/images/team/AmeerHamza.webp",
+      "color": "var(--color-lightgrey)",
+      "desc": "Mobile app developer delivering smooth, modern and user-friendly Android/iOS applications."
     },
     {
-      "imgSrc": "/images/records/star.svg",
-      "digit": "500+ Projects",
-      "desc": "Delivered websites, branding, and full digital experiences worldwide"
+      "name": "Amna Jameel",
+      "slug": "olivia",
+      "role": "Designer",
+      "img": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+      "color": "var(--color-secondary)",
+      "desc": "Creative designer crafting visually stunning and user-friendly digital experiences. Expert in UI/UX design."
+    },
+    {
+      "name": "Aalam Ali",
+      "slug": "liam",
+      "role": "Front End Developer",
+      "img": "/images/team/Aalam-Ali.webp",
+      "color": "var(--color-lightgrey)",
+      "desc": "Builds responsive interfaces with clean code and smooth user experiences. Expert in React, Next.js, and modern frontend tools."
+    },
+    {
+      "name": "Zeeshan Choohan",
+      "slug": "noah",
+      "role": "QA Engineer",
+      "img": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+      "color": "var(--color-darkblue)",
+      "desc": "Ensures high quality and reliability of our digital solutions through quality assurance practices."
+    },
+    {
+      "name": "Abdul Aziz",
+      "slug": "ethan",
+      "role": "Video Editor",
+      "img": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+      "color": "var(--color-primary)",
+      "desc": "Skilled video editor creating engaging content for social media, ads, and promotional materials."
+    },
+    {
+      "name": "M Aqib Ghafoor",
+      "slug": "sophia",
+      "role": "Digital Marketer",
+      "img": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "color": "var(--color-secondary)",
+      "desc": "Expert in digital marketing strategies and campaign management. "
     }
   ],
-  "ReviewData": [
+  "ServicesData": [
     {
-      "imgSrc": "/images/review/daniel.webp",
-      "name": "Daniel Reid",
-      "rating": 4.2,
-      "desc": "Pixelize nailed our website redesign. Clean layout, fast loading, and mobile-friendly. Highly recommended!"
-    },
-    {
-      "imgSrc": "/images/review/sophia.webp",
-      "name": "Sophia Turner",
-      "rating": 4.5,
-      "desc": "The UI/UX improvements boosted our user engagement and conversions. Truly a professional team!"
-    },
-    {
-      "imgSrc": "/images/review/marcus.webp",
-      "name": "Marcus Lee",
-      "rating": 4.8,
-      "desc": "They understood our brand vision perfectly and delivered a logo that stands out in our industry."
-    }
-  ],
-  "SpecializeData": [
-    {
-      "imgSrc": "/images/specialization/webdesign.svg",
-      "title": "Web Design",
-      "desc": "Modern, responsive websites built to engage users and convert leads."
-    },
-    {
-      "imgSrc": "/images/specialization/logodesign.svg",
-      "title": "Logo Design",
-      "desc": "Distinct, memorable logos crafted to define and elevate your brand."
-    },
-    {
-      "imgSrc": "/images/specialization/mobileapp.svg",
-      "title": "Mobile App Development",
-      "desc": "Custom iOS and Android apps with seamless flow and functionality."
-    },
-    {
-      "imgSrc": "/images/specialization/contentwrite.svg",
-      "title": "Content Writing",
-      "desc": "SEO-driven content designed to educate, engage, and boost visibility."
-    },
-    {
-      "imgSrc": "/images/specialization/seooptimize.svg",
-      "title": "SEO Optimization",
-      "desc": "Proven SEO strategies that increase rankings, traffic, and brand reach."
-    },
-    {
-      "imgSrc": "/images/specialization/digitalmarketing.svg",
-      "title": "Digital Marketing",
-      "desc": "Targeted digital campaigns to build awareness and grow your audience."
-    }
-  ],
-  "PlanData": [
-    {
-      "type": "Basic",
-      "price": {
-        "monthly": 9,
-        "yearly": 95
-      },
-      "desc": "Ideal for freelancers and startups.",
-      "option": [
-        "Consultation with strategy session",
-        "Basic design and development",
-        "One revision per project",
-        "Responsive on all devices",
-        "Email support included only"
+      "category": "Development",
+      "items": [
+        {
+          "icon": "🌐",
+          "title": "Web Development",
+          "description": "Fast, responsive, and SEO-friendly websites using WordPress and custom development for scalable solutions.",
+          "skills": [
+            "Responsive UI engineering",
+            "CMS and WordPress builds",
+            "Technical SEO structure",
+            "Performance optimization",
+            "Scalable frontend architecture"
+          ]
+        },
+        {
+          "icon": "📱",
+          "title": "Product Development",
+          "description": "From idea to launch, we design and build high-performance digital products with user-focused development.",
+          "skills": [
+            "MVP planning and scoping",
+            "Feature architecture",
+            "Backend integration",
+            "Agile delivery workflows",
+            "Launch-ready product polish"
+          ]
+        },
+        {
+          "icon": "📲",
+          "title": "Mobile App Development",
+          "description": "Modern Android & iOS applications with smooth UI, strong backend integration, and excellent performance.",
+          "skills": [
+            "Native-feel mobile UI",
+            "API and backend connectivity",
+            "Cross-platform development",
+            "App performance tuning",
+            "Release-ready QA handoff"
+          ]
+        }
       ]
     },
     {
-      "type": "Pro",
-      "price": {
-        "monthly": 19,
-        "yearly": 185
-      },
-      "desc": "Perfect for small growing teams.",
-      "option": [
-        "Advanced project planning support",
-        "Premium design and development",
-        "Three revisions per project",
-        "Fully responsive and optimized",
-        "Priority email and chat support"
+      "category": "Testing (QA Services)",
+      "items": [
+        {
+          "icon": "✓",
+          "title": "Manual Testing",
+          "description": "Detailed functional testing, UI testing, and user flow verification to ensure perfect application performance.",
+          "skills": [
+            "Functional test coverage",
+            "Exploratory testing",
+            "UI consistency checks",
+            "User flow validation",
+            "Clear bug documentation"
+          ]
+        },
+        {
+          "icon": "🔄",
+          "title": "Automation Testing",
+          "description": "Stable test automation suites that reduce repetitive testing and improve release speed with reliable results.",
+          "skills": [
+            "Regression suite design",
+            "CI-integrated automation",
+            "API and UI test flows",
+            "Stable test data strategy",
+            "Reliable release confidence"
+          ]
+        },
+        {
+          "icon": "⚡",
+          "title": "Performance Testing",
+          "description": "Evaluate application speed, load handling, and stability to ensure smooth real-world performance.",
+          "skills": [
+            "Load and stress analysis",
+            "Bottleneck identification",
+            "Speed benchmarking",
+            "Scalability validation",
+            "Performance reporting"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Design",
+      "items": [
+        {
+          "icon": "🎨",
+          "title": "UI/UX Design",
+          "description": "Visually appealing and user-friendly experiences that improve customer engagement and conversions.",
+          "skills": [
+            "User flow mapping",
+            "Wireframes and prototypes",
+            "Design systems",
+            "Conversion-focused layouts",
+            "Interaction design polish"
+          ]
+        },
+        {
+          "icon": "🏢",
+          "title": "Logo & Brand Identity",
+          "description": "Professional logo designs and branding assets to make your business stand out with unique identity.",
+          "skills": [
+            "Logo concept exploration",
+            "Typography pairing",
+            "Brand color systems",
+            "Identity guideline creation",
+            "Marketing asset consistency"
+          ]
+        },
+        {
+          "icon": "🎬",
+          "title": "Animations & Illustrations",
+          "description": "Eye-catching animations, 2D/3D illustrations, and motion graphics for digital products and marketing.",
+          "skills": [
+            "Motion storytelling",
+            "2D and 3D visual assets",
+            "Product explainer scenes",
+            "Illustration systems",
+            "Micro-interaction animation"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Social Media & E-commerce",
+      "items": [
+        {
+          "icon": "📸",
+          "title": "Photo & Video Editing",
+          "description": "Professional photo retouching and high-quality video editing for social media, ads, and promos.",
+          "skills": [
+            "Photo retouching",
+            "Short-form video editing",
+            "Color grading",
+            "Ad creative optimization",
+            "Platform-ready exports"
+          ]
+        },
+        {
+          "icon": "🛍️",
+          "title": "Shopify & E-commerce",
+          "description": "Create and manage Shopify stores, optimize product pages, and improve overall store performance.",
+          "skills": [
+            "Storefront setup and theming",
+            "Product page optimization",
+            "Conversion-focused UX",
+            "Checkout flow tuning",
+            "E-commerce app integrations"
+          ]
+        },
+        {
+          "icon": "📢",
+          "title": "Meta Ads & Digital Marketing",
+          "description": "Result-driven Facebook, Instagram, and TikTok ad campaigns to increase leads and conversions.",
+          "skills": [
+            "Audience targeting strategy",
+            "Creative testing",
+            "Retargeting funnel setup",
+            "Campaign performance tracking",
+            "Lead and conversion optimization"
+          ]
+        }
       ]
     }
   ],
-  "CategoryData": [
+  "TestimonialData": [
     {
-      "imgSrc": "/images/category/webdev.webp",
-      "title": "Web Design"
+      "id": 1,
+      "content": "CS Digital Solutions delivered our website perfectly and on time. Great communication and quality work!",
+      "author": "Client",
+      "role": "Business Website Project",
+      "rating": 4.2
     },
     {
-      "imgSrc": "/images/category/logods.webp",
-      "title": "Logo Design"
+      "id": 2,
+      "content": "Their QA team helped us reduce bugs and improve performance before launch.",
+      "author": "Client",
+      "role": "SaaS Platform",
+      "rating": 4.5
     },
     {
-      "imgSrc": "/images/category/mobileapp.webp",
-      "title": "Mobile App Development"
-    },
-    {
-      "imgSrc": "/images/category/contentwrite.webp",
-      "title": "Content Writing"
-    },
-    {
-      "imgSrc": "/images/category/digitalmarket.webp",
-      "title": "Digital Marketing"
+      "id": 3,
+      "content": "Amazing design work and social media support. Highly recommended.",
+      "author": "Client",
+      "role": "E-commerce Brand",
+      "rating": 4.8
     }
   ],
   "FooterLinkData": [
@@ -202,20 +318,45 @@
       "section": "Company",
       "links": [
         {
+          "label": "About Us",
+          "href": "#about"
+        },
+        {
+          "label": "Team",
+          "href": "#team"
+        },
+        {
           "label": "Projects",
-          "href": "/#project"
+          "href": "#projects"
         },
         {
-          "label": "Expertise",
-          "href": "/#expertise"
+          "label": "Contact",
+          "href": "#contact"
+        }
+      ]
+    },
+    {
+      "section": "Services",
+      "links": [
+        {
+          "label": "Web Development",
+          "href": "#services"
         },
         {
-          "label": "Pricing",
-          "href": "/#pricing"
+          "label": "App Development",
+          "href": "#services"
         },
         {
-          "label": "Categories",
-          "href": "/#categories"
+          "label": "Testing",
+          "href": "#services"
+        },
+        {
+          "label": "UI/UX Design",
+          "href": "#services"
+        },
+        {
+          "label": "Shopify & Marketing",
+          "href": "#services"
         }
       ]
     },
@@ -223,23 +364,40 @@
       "section": "Support",
       "links": [
         {
-          "label": "Help center",
-          "href": "/"
-        },
-        {
-          "label": "Terms of service",
-          "href": "/"
-        },
-        {
-          "label": "Legal",
-          "href": "/"
+          "label": "FAQ",
+          "href": "#faq"
         },
         {
           "label": "Privacy Policy",
-          "href": "/"
+          "href": "#"
+        },
+        {
+          "label": "Terms & Conditions",
+          "href": "#"
         }
       ]
     }
+  ],
+  "FAQData": [
+    {
+      "question": "What services does CS Digital Solutions provide?",
+      "answer": "We offer a wide range of digital services including web development, mobile app development, UI/UX design, QA testing, and digital marketing."
+    },
+    {
+      "question": "How long does it take to complete a project?",
+      "answer": "Project timelines vary depending on the complexity and scope. A standard business website can take 2-4 weeks, while complex applications may take longer. We provide a detailed timeline after the discovery phase."
+    },
+    {
+      "question": "Do you provide post-launch support?",
+      "answer": "Yes, we offer ongoing maintenance and support packages to ensure your digital products stay updated, secure, and performant."
+    },
+    {
+      "question": "Can you help with existing projects?",
+      "answer": "Absolutely! We can help with redesigns, feature additions, bug fixes, or performance optimization for your existing websites and apps."
+    },
+    {
+      "question": "What is your pricing model?",
+      "answer": "We offer both project-based pricing and hourly rates depending on your needs. For standard services, we have structured plans (Basic & Pro) which you can see in our pricing section."
+    }
   ]
 }
-

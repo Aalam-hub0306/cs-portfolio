@@ -18,6 +18,7 @@ const HeaderLink: React.FC<{ item: NavLinkType }> = ({ item }) => {
   }
 
   const path = usePathname()
+  const isActive = item.href === '/' && path === '/'
 
   return (
     <li
@@ -26,19 +27,17 @@ const HeaderLink: React.FC<{ item: NavLinkType }> = ({ item }) => {
       onMouseLeave={handleMouseLeave}>
       <Link
         href={item.href}
-        className={`text-base flex font-normal  text-darkblue dark:text-white hover:text-primary  dark:hover:text-primary  ${
-          item.label !== 'Home' && item.href === path ? '!text-primary dark:!text-primary' : null
-        } ${
-          item.label !== 'Home' && path.startsWith(`/${item.label.toLowerCase()}`)
-            ? 'text-primary dark:!text-primary'
-            : null
-        } text-black hover:text-primary dark:text-white dark:hover:text-primary`}>
+        className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-[15px] font-semibold tracking-[0.01em] transition-all duration-200 ${
+          isActive
+            ? 'bg-primary/10 text-primary shadow-[inset_0_0_0_1px_rgba(47,115,242,0.12)]'
+            : 'text-darkblue/80 hover:bg-primary/10 hover:text-primary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-primary'
+        }`}>
         {item.label}
         {item.submenu && (
           <svg
             xmlns='http://www.w3.org/2000/svg'
-            width='1.5em'
-            height='1.5em'
+            width='1.1em'
+            height='1.1em'
             viewBox='0 0 24 24'>
             <path
               fill='none'
@@ -52,12 +51,12 @@ const HeaderLink: React.FC<{ item: NavLinkType }> = ({ item }) => {
         )}
       </Link>
       {submenuOpen && (
-        <ul className='absolute py-2 left-0 mt-0.5 w-60 bg-white  dark:bg-white/10 shadow-lg rounded-lg'>
+        <ul className='absolute left-1/2 z-20 mt-4 w-64 -translate-x-1/2 rounded-[1.35rem] border border-slate-200/80 bg-white/95 p-2 shadow-[0_20px_50px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:border-white/10 dark:bg-darklight/95'>
           {item.submenu?.map((subItem, index) => (
             <li key={index}>
               <Link
                 href={subItem.href}
-                className='block px-4 py-2 text-darkblue dark:text-white hover:bg-neutral-50 dark:hover:bg-darkmode/10 hover:text-primary dark:hover:text-primary'>
+                className='block rounded-xl px-4 py-3 text-sm font-medium text-darkblue transition hover:bg-secondary hover:text-primary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-primary'>
                 {subItem.label}
               </Link>
             </li>

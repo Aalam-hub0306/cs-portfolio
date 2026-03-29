@@ -24,13 +24,90 @@
   }
 }
 
+@keyframes scroll-left-to-right {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scroll-right-to-left {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@layer components {
+  .scroll-track-ltr {
+    @apply animate-none;
+    animation: scroll-left-to-right 60s linear infinite;
+  }
+
+  .scroll-track-ltr:hover {
+    @apply animate-none;
+    animation-play-state: paused;
+  }
+
+  .scroll-track-rtl {
+    @apply animate-none;
+    animation: scroll-right-to-left 60s linear infinite;
+  }
+
+  .scroll-track-rtl:hover {
+    @apply animate-none;
+    animation-play-state: paused;
+  }
+
+  .hero-slider .slick-dots {
+    bottom: 6rem;
+  }
+
+  .hero-slider .slick-dots li {
+    margin: 0 0.25rem;
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .hero-slider .slick-dots li button:before {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 10px;
+    opacity: 1;
+  }
+
+  .hero-slider .slick-dots li.slick-active button:before {
+    color: #ffffff;
+    opacity: 1;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
+  a[href],
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  label[for],
+  input[type='button'],
+  input[type='submit'],
+  input[type='reset'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
   section {
-    @apply py-14;
+    @apply py-14 scroll-mt-32;
   }
 
   h1 {

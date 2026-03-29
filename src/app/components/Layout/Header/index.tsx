@@ -1,17 +1,14 @@
 'use client'
-import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import Logo from './Logo'
 import HeaderLink from './Navigation/HeaderLink'
 import MobileHeaderLink from './Navigation/MobileHeaderLink'
 import { NavLinkType } from '@/app/types/navlink'
-import { Icon } from '@iconify/react'
-import { useTheme } from 'next-themes'
 import { getDataPath } from '@/app/utils/paths'
+import DemoModal from '@/app/components/DemoModal'
 
 const Header: React.FC = () => {
   const [navlink, setNavlink] = useState<NavLinkType[]>([])
-  const { theme, setTheme } = useTheme()
   const [navbarOpen, setNavbarOpen] = useState(false)
   const [sticky, setSticky] = useState(false)
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false)
@@ -28,7 +25,15 @@ const Header: React.FC = () => {
         const res = await fetch(getDataPath('/data.json'))
         if (!res.ok) throw new Error('Failed to fetch')
         const data = await res.json()
-        setNavlink(data.NavLinkData)
+        const raw: unknown[] = Array.isArray(data.NavLinkData) ? data.NavLinkData : []
+        setNavlink(
+          raw.filter(
+            (item): item is NavLinkType =>
+              Boolean(item) &&
+              typeof (item as NavLinkType).label === 'string' &&
+              typeof (item as NavLinkType).href === 'string',
+          ),
+        )
       } catch (error) {
         console.error('Error fetching service', error)
       }
@@ -36,11 +41,7 @@ const Header: React.FC = () => {
     fetchData()
   }, [])
 
-  const handleScroll = () => {
-    setSticky(true)
-  }
-
-  const handleClickOutside = (event: MouseEvent) => {
+  const handleClickOutside = useCallback((event: MouseEvent) => {
     if (
       signInRef.current &&
       !signInRef.current.contains(event.target as Node)
@@ -60,105 +61,135 @@ const Header: React.FC = () => {
     ) {
       setNavbarOpen(false)
     }
-  }
+  }, [navbarOpen])
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => {
+      setSticky(window.scrollY > 24)
+    }
+
+    handleScroll()
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
     document.addEventListener('mousedown', handleClickOutside)
+
     return () => {
       window.removeEventListener('scroll', handleScroll)
       document.removeEventListener('mousedown', handleClickOutside)
     }
-  }, [navbarOpen, isSignInOpen, isSignUpOpen])
+  }, [handleClickOutside])
 
   useEffect(() => {
-    if (isSignInOpen || isSignUpOpen || navbarOpen) {
+    if (isSignInOpen || isSignUpOpen || navbarOpen || isDemoModalOpen) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = ''
     }
-  }, [isSignInOpen, isSignUpOpen, navbarOpen])
+  }, [isSignInOpen, isSignUpOpen, navbarOpen, isDemoModalOpen])
 
   return (
-    <header
-      className={`fixed top-0 py-1 z-50 w-full bg-transparent transition-all ${
-        sticky ? 'shadow-lg dark:shadow-neutral-50/5 bg-white dark:bg-darklight' : 'shadow-none'
-      }`}>
-      <div
-        className={`container flex items-center justify-between gap-10 duration-300  ${
-          sticky ? 'py-3' : 'py-4'
-        }`}>
-        <Logo />
-        <nav>
-          <ul className='hidden xl:flex flex-grow items-center justify-start gap-10 '>
-            {navlink.map((item, index) => (
-              <HeaderLink key={index} item={item} />
-            ))}
-          </ul>
-        </nav>
-        <div className='flex items-center gap-4'>
-          <button
-            onClick={() => setIsDemoModalOpen(true)}
-            className='hidden xl:block px-6 py-2 bg-primary text-white rounded-lg outline-none hover:bg-transparent hover:text-primary border border-primary duration-500 text-base font-semibold'>
-            Book A Demo
-          </button>
-          <button
-            onClick={() => setNavbarOpen(!navbarOpen)}
-            className='block xl:hidden p-2 rounded-lg hover:cursor-pointer'
-            aria-label='Toggle mobile menu'>
-            <span className='block w-6 h-0.5 bg-darkblue dark:bg-white'></span>
-            <span className='block w-6 h-0.5 bg-darkblue dark:bg-white mt-1.5'></span>
-            <span className='block w-6 h-0.5 bg-darkblue dark:bg-white mt-1.5'></span>
-          </button>
+    <>
+      <header className='fixed inset-x-0 top-0 z-50'>
+        <div className={`container transition-all duration-300 ${sticky ? 'pt-3' : 'pt-4'}`}>
+          <div
+            className={`relative overflow-hidden rounded-[1.75rem] border transition-all duration-300 ${
+              sticky
+                ? 'border-white/70 bg-white/92 shadow-[0_22px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:border-white/10 dark:bg-darklight/90'
+                : 'border-white/65 bg-white/78 shadow-[0_16px_45px_rgba(15,23,42,0.14)] backdrop-blur-lg dark:border-white/10 dark:bg-darklight/80'
+            }`}>
+            <div className='pointer-events-none absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent' />
+
+            <div
+              className={`flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-7 ${
+                sticky ? 'py-3' : 'py-3.5'
+              }`}>
+              <div className='shrink-0'>
+                <Logo />
+              </div>
+
+              <nav className='hidden flex-1 xl:block'>
+                <ul className='flex items-center justify-center gap-2'>
+                  {navlink.map((item, index) => (
+                    <HeaderLink key={index} item={item} />
+                  ))}
+                </ul>
+              </nav>
+
+              <div className='flex shrink-0 items-center gap-3'>
+                <button
+                  onClick={() => setIsDemoModalOpen(true)}
+                  className='hidden xl:inline-flex items-center justify-center rounded-full bg-[linear-gradient(135deg,#2f73f2_0%,#1d4ed8_100%)] px-5 py-3 text-sm font-semibold tracking-[0.02em] text-white shadow-[0_16px_35px_rgba(47,115,242,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(47,115,242,0.34)] focus:outline-none focus:ring-4 focus:ring-primary/20'>
+                  Book A Demo
+                </button>
+
+                <button
+                  onClick={() => setNavbarOpen(!navbarOpen)}
+                  className='inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white/70 text-darkblue shadow-sm transition hover:border-primary/25 hover:bg-white xl:hidden dark:border-white/10 dark:bg-white/10 dark:text-white'
+                  aria-label='Toggle mobile menu'>
+                  <span className='flex flex-col items-center gap-1.5'>
+                    <span className='block h-0.5 w-5 rounded-full bg-current'></span>
+                    <span className='block h-0.5 w-5 rounded-full bg-current'></span>
+                    <span className='block h-0.5 w-3 rounded-full bg-current self-end'></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      {navbarOpen && (
-        <div className='fixed top-0 left-0 w-full h-full bg-black/50 z-40' />
-      )}
-      <div
-        ref={mobileMenuRef}
-        className={`xl:hidden fixed top-0 right-0 h-full w-full bg-white dark:bg-darklight shadow-lg transform transition-transform duration-300 max-w-xs ${
-          navbarOpen ? 'translate-x-0' : 'translate-x-full'
-        } z-50`}>
-        <div className='flex items-center justify-between p-4'>
-          <Logo />
-          <button
-            onClick={() => setNavbarOpen(false)}
-            aria-label='Close mobile menu'>
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='24'
-              height='24'
-              viewBox='0 0 24 24'
-              className='dark:text-white dark:hover:text-primary hover:text-primary hover:cursor-pointer'>
-              <path
-                fill='none'
-                stroke='currentColor'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth='2'
-                d='M6 18L18 6M6 6l12 12'
-              />
-            </svg>
-          </button>
-        </div>
-        <nav className='flex flex-col items-start p-4'>
-          {navlink.map((item, index) => (
-            <MobileHeaderLink key={index} item={item} />
-          ))}
-          <div className='mt-4 flex flex-col gap-4 w-full'>
+        {navbarOpen && (
+          <div className='fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px]' />
+        )}
+        <div
+          ref={mobileMenuRef}
+          className={`fixed bottom-3 right-3 top-3 z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-[2rem] border border-white/70 bg-white/95 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.22)] backdrop-blur-xl transition-all duration-300 xl:hidden dark:border-white/10 dark:bg-darklight/95 ${
+            navbarOpen
+              ? 'translate-x-0 opacity-100'
+              : 'pointer-events-none translate-x-6 opacity-0'
+          }`}>
+          <div className='flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-white/10'>
+            <div className='max-w-[130px]'>
+              <Logo />
+            </div>
             <button
-              onClick={() => {
-                setIsDemoModalOpen(true)
-                setNavbarOpen(false)
-              }}
-              className='px-6 py-2 bg-primary text-white rounded-lg outline-none hover:bg-transparent hover:text-primary border border-primary duration-500 text-base font-semibold w-full text-center'>
-              Book A Demo
+              onClick={() => setNavbarOpen(false)}
+              aria-label='Close mobile menu'
+              className='inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 text-slate-500 transition hover:border-primary/30 hover:text-primary dark:border-white/10 dark:text-white/75'>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                width='24'
+                height='24'
+                viewBox='0 0 24 24'
+                className='h-5 w-5'>
+                <path
+                  fill='none'
+                  stroke='currentColor'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  strokeWidth='2'
+                  d='M6 18L18 6M6 6l12 12'
+                />
+              </svg>
             </button>
           </div>
-        </nav>
-      </div>
-    </header>
+          <nav className='mt-5 flex flex-col items-start gap-2'>
+            {navlink.map((item, index) => (
+              <MobileHeaderLink key={index} item={item} />
+            ))}
+            <div className='mt-5 flex w-full flex-col gap-4'>
+              <button
+                onClick={() => {
+                  setIsDemoModalOpen(true)
+                  setNavbarOpen(false)
+                }}
+                className='inline-flex w-full items-center justify-center rounded-full bg-[linear-gradient(135deg,#2f73f2_0%,#1d4ed8_100%)] px-5 py-3.5 text-sm font-semibold tracking-[0.02em] text-white shadow-[0_16px_35px_rgba(47,115,242,0.26)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(47,115,242,0.3)]'>
+                Book A Demo
+              </button>
+            </div>
+          </nav>
+        </div>
+      </header>
+      <DemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
+    </>
   )
 }
 

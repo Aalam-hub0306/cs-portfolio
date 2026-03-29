@@ -13,7 +13,7 @@ const Logo = () => {
         className='w-full block dark:hidden'        
       />
       <Image
-        src={getImgPath('/images/logo/white-logo.svg')}
+        src={getImgPath('/images/logo/logo.svg')}
         alt='logo'
         width={151}
         height={56}
